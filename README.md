@@ -1,32 +1,41 @@
 # Studio Luh Rodrigues
 
-Site de agendamento com área da dona: agenda, clientes e horários.
+Site de agendamento com área da dona: agenda, clientes e horários. Roda na Cloudflare (Workers + banco D1).
 
 ## O que tem aqui
 
-- `index.html`, `css/`, `js/`: o site. Não precisa de instalação nem de build.
-- `js/config.js`: endereço e chave pública do banco. Vazio, o site abre em modo demonstração.
-- `supabase/migrations/`: tabelas, regras de acesso e funções do banco.
-
-## Como funciona
-
-- A cliente responde uma pergunta por vez e pede o horário. O banco impede dois pedidos no mesmo horário.
-- A Luh entra em `#painel` com e-mail e senha para confirmar pedidos, ver a agenda, controlar o prazo da manutenção e mudar os horários de atendimento.
-- O site público só consegue ver horários ocupados e enviar pedidos. Nomes e telefones só aparecem para quem está na tabela `donas`.
-
-## Criar o acesso da Luh
-
-1. No Supabase, abra **Authentication > Users > Add user**, crie o usuário com o e-mail e uma senha forte e marque a confirmação automática.
-2. No **SQL Editor**, rode (trocando o e-mail):
-
-```sql
-insert into public.donas (user_id) select id from auth.users where email = 'EMAIL_DA_LUH';
-```
-
-3. Em **Authentication > Sign In / Providers**, desligue a criação de novas contas.
+- `public/`: o site. Não precisa de build.
+- `src/worker.js`: a API (pedidos, login e painel).
+- `migrations/`: as tabelas do banco.
+- `wrangler.jsonc`: nome do projeto e ligação com o banco.
 
 ## Publicar
 
-É um site estático: conecte este repositório à Vercel, Netlify ou Cloudflare Pages, sem comando de build e com a raiz como pasta de saída.
+No painel da Cloudflare: **Workers & Pages > Create > Import a repository**, escolha este repositório, mantenha o nome `studio-luh` e o comando `npx wrangler deploy`. Depois disso, cada mudança na `main` é publicada sozinha.
 
-Nunca coloque a chave `service_role` ou `secret` neste repositório.
+## Código de acesso da Luh (primeira senha ou senha esquecida)
+
+No painel da Cloudflare, abra o banco `studio-luh` (D1), vá em **Console** e rode:
+
+```sql
+insert into ativacao (codigo, expira) values (upper(hex(randomblob(8))), unixepoch() + 172800) returning codigo;
+```
+
+Envie o código para ela. Ele vale 2 dias e uma única vez. Ela abre o site, toca em "Entrar na minha agenda" e cria a senha. Criar uma senha nova encerra os acessos antigos.
+
+## Segurança
+
+- O site público só vê quais horários estão ocupados. Nomes e telefones exigem login.
+- O banco impede duas clientes no mesmo horário.
+- A senha não é guardada nem enviada: só um código derivado dela.
+
+## Copiar para outro cliente
+
+1. Copie o repositório e crie um banco D1 novo.
+2. Em `wrangler.jsonc`, troque `name`, `database_name` e `database_id`. Ajuste o nome do banco também em `package.json`.
+3. Rode `npm install` e `npm run banco` para criar as tabelas.
+4. Troque textos, contatos e serviços em `public/index.html`, `public/js/config.js`, `public/js/site.js` e `public/js/painel.js`, e as cores em `public/css/estilo.css`.
+
+## Testar no computador
+
+`npm install` e `npm run dev`.

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-luh",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  // Arquivos do site; só o que começa com /api passa pelo código
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Para outro cliente: mude "name" e troque database_id pelo banco dele
+  "d1_databases": [{ "binding": "DB", "database_name": "studio-luh", "database_id": "cd3dd145-d99d-451a-a9ba-b8cc152584cc", "migrations_dir": "migrations" }]
+}

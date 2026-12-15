@@ -1,0 +1,10 @@
+{
+  "name": "studio-luh",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler d1 migrations apply studio-luh --local && wrangler dev",
+    "banco": "wrangler d1 migrations apply studio-luh --remote",
+    "publicar": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.173.1" }
+}
