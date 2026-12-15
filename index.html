@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Luh Rodrigues</title>
+<meta name="claude:search" content="Site de um estúdio de cílios, sobrancelhas e lábios com agendamento passo a passo e área da dona com agenda, clientes e horários. A cliente responde uma pergunta por vez e escolhe dia e horário livres. Visual preto e rosa com borboleta e um olho ilustrado de 20 cílios. Agenda online, lash designer, controle de manutenção.">
+<meta name="description" content="Cílios, sobrancelhas e lábios em Hortolândia. Agende seu horário com a Luh Rodrigues.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head><body>
+
+<div id="site">
+<header class="noir hero"><div class="in">
+  <div class="top"><a class="marca" href="#inicio"><svg data-bf viewBox="0 0 200 150" aria-hidden="true"></svg>Luh Rodrigues</a>
+    <nav class="menu" aria-label="Menu"><a href="#servicos">Serviços</a><a href="#prazo">Manutenção</a><a href="#onde">Onde fica</a></nav></div>
+  <div class="hgrid"><div><h1>Studio Luh Rodrigues</h1><p class="lead">Realçando a sua beleza através do olhar. Cílios, sobrancelhas e lábios em Hortolândia.</p><a class="btn main big" href="#agendar">Agendar meu horário</a></div>
+  <svg class="eye" id="heroEye" viewBox="-60 0 720 400" role="img" aria-label="Olho fechado com cílios longos e uma borboleta rosa"></svg></div>
+</div></header>
+
+<section class="band" id="agendar"><div class="wz"><h2>Agende seu horário</h2><div id="wz"></div></div></section>
+
+<section class="band soft" id="servicos"><div class="in"><h2>O que a Luh faz</h2><div class="sv">
+  <div><h3>Cílios</h3><p>A especialidade do estúdio, do mais natural ao mais marcante.</p><ul><li>Fio a fio</li><li>Volume wispy</li><li>Efeito fox</li><li>Cílios gringos</li><li>Cílios coloridos</li></ul></div>
+  <div class="o"><div><h3>Sobrancelhas</h3><p>Combine com a Luh o que fica melhor para você.</p></div><div><h3>Lábios</h3><p>Spa dos lábios com henna labial.</p></div><a class="btn" href="#agendar">Agendar meu horário</a></div></div></div></section>
+
+<section class="band" id="prazo"><div class="in pz"><div><h2>Manutenção ou nova aplicação?</h2><p>Arraste a bolinha até o número de dias desde que você fez seus cílios.</p>
+  <label for="dias">Dias desde os últimos cílios</label><input type="range" id="dias" min="0" max="30" value="12"><output id="diasOut" for="dias"></output></div>
+  <svg class="eye" id="pzEye" viewBox="-60 60 720 340" aria-hidden="true"></svg></div></section>
+
+<footer class="band noir" id="onde"><div class="in ft">
+  <div><h2>Onde fica</h2><p>Rua Hélio Marcelino, 374<br>Jardim Santa Esmeralda, Hortolândia, SP</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20H%C3%A9lio%20Marcelino%2C%20374%2C%20Jardim%20Santa%20Esmeralda%2C%20Hortol%C3%A2ndia%20SP" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <div><h3>Fale com a Luh</h3><p><a href="https://wa.me/message/NVQVDRNXF6SZB1" target="_blank" rel="noopener">WhatsApp</a><br><a href="https://www.instagram.com/studio_luhrodrigues26" target="_blank" rel="noopener">Instagram @studio_luhrodrigues26</a></p></div>
+  <div><h3>É a Luh?</h3><a class="btn" href="#painel">Entrar na minha agenda</a></div></div></footer>
+<a class="fix btn main" id="fix" href="#agendar">Agendar meu horário</a>
+</div>
+
+<div id="painel" hidden>
+  <header class="noir ph"><div class="in top"><a class="marca" href="#painel"><svg data-bf viewBox="0 0 200 150" aria-hidden="true"></svg>Luh Rodrigues</a><div class="lin"><a class="btn sm" href="#inicio">Ver o site</a><button class="btn sm" id="sair" data-p="sair" hidden>Sair</button></div></div></header>
+  <div id="pn"></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="js/config.js"></script><script src="js/base.js"></script><script src="js/dados.js"></script><script src="js/site.js"></script><script src="js/painel.js"></script>
+</body></html>
