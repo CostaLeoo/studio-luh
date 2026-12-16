@@ -39,6 +39,6 @@ $('wz').addEventListener('submit',async e=>{e.preventDefault();if(ocupado)return
  catch(x){ocupado=false;if(x.cod==='ocupado'||x.cod==='horario_invalido'){try{A=await Dados.agenda()}catch{}W.hora='';W.err=msgErro(x);vai(passos().indexOf(livres(W.dia).length?'hora':'dia'))}else{pinta();erra(msgErro(x))}}});
 function regua(){const N=A?.prazo||20,d=+$('dias').value,r=N-d;olho($('pzEye'),d,N);$('diasOut').textContent=(d===0?'Fez hoje':nd(d))+': '+(r>0?'ainda dá manutenção por '+nd(r):r===0?'último dia para manutenção':'já é nova aplicação')}
 $('dias').oninput=regua;olho($('heroEye'),0,20,1);
-new IntersectionObserver(x=>$('fix').classList.toggle('off',x[0].isIntersecting),{rootMargin:'-15% 0px'}).observe($('agendar'));
+const vis=new Map(),vo=new IntersectionObserver(x=>{x.forEach(e=>vis.set(e.target,e.isIntersecting));$('fix').classList.toggle('off',[...vis.values()].includes(true))});[$('agendar'),$('onde'),...document.querySelectorAll('#site .btn.big')].forEach(e=>e!==$('fix')&&vo.observe(e));
 pinta();carrega();
 }
