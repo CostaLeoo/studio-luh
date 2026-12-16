@@ -2,7 +2,8 @@
 :root{color-scheme:light;--bg:#fff;--soft:#ffeef1;--ink:#1a0d13;--mut:#74485a;--line:#f5bccd;--acc:#d6085c;--onacc:#fff;--tit:#d6085c;--lid:#e98aa6;--fade:#e3a3b5;--noir:#000;--rose:#f6b9c6;--gold:#e2b08a;--disp:"Bodoni Moda",Didot,Georgia,serif;--mao:"Pinyon Script","Snell Roundhand",cursive}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:var(--disp);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(31px,5.2vw,50px);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;line-height:1;color:var(--tit)}h3{font-size:24px}h4{font-size:20px}p{margin:0}a{color:inherit}
+h1,h2,h3,h4,.pz output,.ped b,.ct b{font-variation-settings:"opsz" 11}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(28px,4.4vw,44px);font-weight:600;text-transform:uppercase;letter-spacing:-.015em;line-height:1;color:var(--tit)}h3{font-size:24px}h4{font-size:20px}p{margin:0}a{color:inherit}
 .band{padding:clamp(40px,6vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.soft{background:var(--soft)}
 .noir{--ink:#ffeaf0;--tit:#f6b9c6;--acc:#ff7fab;--onacc:#1a0d13;--fade:#7d4658;--line:#4c2c39;background:var(--noir);color:#ffeaf0}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -16,13 +17,13 @@ label{display:block;font-weight:600}input,select,textarea{display:block;width:10
 .hero{background:var(--soft);padding-bottom:clamp(34px,5vw,60px)}.hero>.hgrid{width:min(1120px,calc(100% - max(10vw,32px)))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .marca{display:flex;align-items:center;gap:10px;font:400 30px/1.1 "Pinyon Script","Snell Roundhand",cursive;color:var(--rose);text-decoration:none}.marca svg{width:44px;flex:none}
 .logo{display:block;width:118px;height:auto}.faixa{padding:6px max(5vw,16px)}.faixa .logo{margin-left:-8px}#onde .logo{width:190px;margin:0 0 26px -14px}
-.hero h1{font-weight:600;text-transform:uppercase;letter-spacing:-.02em;color:var(--tit)}.hero h1 i{display:block;font:400 1.12em/.95 var(--mao);text-transform:none;letter-spacing:0;-webkit-text-stroke:.6px;margin-top:.06em;white-space:nowrap}
+.hero h1{font-weight:600;text-transform:uppercase;letter-spacing:-.02em;color:var(--tit)}.hero h1 i{display:block;font:400 1.28em/.95 var(--mao);font-variation-settings:normal;text-transform:none;letter-spacing:0;-webkit-text-stroke:.6px;margin-top:.06em;white-space:nowrap}
 .med{width:min(100%,460px);aspect-ratio:1;margin:auto;border-radius:50%;padding:16px;background:url(../img/holo.webp) center/cover}.med>div{height:100%;border-radius:50%;border:6px solid #fff;display:grid;place-items:center;padding:9%}
 .holo{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;margin-bottom:18px;background:url(../img/holo.webp) center/230%;border:5px solid #fff;box-shadow:0 0 0 2px var(--line)}.sv>div:nth-child(2) .holo{background-position:10% 80%}.sv>div:nth-child(3) .holo{background-position:85% 15%}.holo svg{width:62px;fill:none;stroke:#1a0d13;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pag{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.pag b{margin-right:8px}.pag span{border:1.5px solid var(--rose);border-radius:12px;padding:8px 18px;font-weight:600}
 .menu{display:flex;gap:22px}.menu a{padding:12px 0;text-decoration:none;font-weight:600}.menu a:hover{text-decoration:underline}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,60px);align-items:center;margin-top:clamp(20px,3vw,36px)}
-.hero h1{font-size:clamp(40px,6vw,70px);line-height:.98}.lead{font-size:19px;margin:18px 0 26px;max-width:34ch}
+.hero h1{font-size:clamp(34px,4.9vw,62px);line-height:1.02}.lead{font-size:19px;margin:18px 0 26px;max-width:34ch}
 .wz{max-width:680px;margin:auto}#wz{margin-top:22px}.card{background:var(--soft);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px)}
 .prog{display:flex;gap:6px;margin:10px 0 22px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}.prog .on{background:var(--acc)}
 .card h3{color:var(--tit);font-size:clamp(26px,4vw,32px);outline:0}.card .sub{margin-top:8px}
