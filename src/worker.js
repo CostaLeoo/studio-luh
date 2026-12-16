@@ -120,7 +120,7 @@ async function api(rq, env) {
 export default {
   async fetch(rq, env) {
     const u = new URL(rq.url);
-    // Entrada da dona: não aparece no site, só para quem tem o endereço
+    // Atalho para o painel da dona
     if (/^\/luh\/?$/i.test(u.pathname)) return Response.redirect(u.origin + '/#painel', 302);
     if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(rq);
     try { return await api(rq, env); } catch (e) {
