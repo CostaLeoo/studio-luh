@@ -21,7 +21,7 @@ No painel da Cloudflare, abra o banco `studio-luh` (D1), vá em **Console** e ro
 insert into ativacao (codigo, expira) values (upper(hex(randomblob(8))), unixepoch() + 172800) returning codigo;
 ```
 
-Envie o código para ela. Ele vale 2 dias e uma única vez. Ela abre o site, toca em "Entrar na minha agenda" e cria a senha. Criar uma senha nova encerra os acessos antigos.
+Envie o código para ela. Ele vale 2 dias e uma única vez. Ela abre o endereço do site com `/luh` no final e cria a senha. Essa entrada não aparece no site. Criar uma senha nova encerra os acessos antigos.
 
 ## Segurança
 
